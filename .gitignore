@@ -1,0 +1,103 @@
+# -----------------------------
+# 🔐 ENV / SECRETS
+# -----------------------------
+.env
+.env.*
+*.env
+
+# API keys / credentials
+*.pem
+*.key
+*.crt
+
+# -----------------------------
+# 🐍 PYTHON
+# -----------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# Python packaging
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# -----------------------------
+# 🐳 DOCKER
+# -----------------------------
+*.log
+docker-compose.override.yml
+
+# -----------------------------
+# 📦 NODE / FRONTEND
+# -----------------------------
+frontend/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# React build
+frontend/dashboard/build/
+frontend/dashboard/node_modules/
+
+# -----------------------------
+# 📊 DATABASE / CACHE
+# -----------------------------
+*.sqlite3
+*.db
+
+# Redis dump
+dump.rdb
+
+# -----------------------------
+# 🧪 TEST / COVERAGE
+# -----------------------------
+.coverage
+htmlcov/
+.pytest_cache/
+
+# -----------------------------
+# 🧠 AI / MODEL FILES
+# -----------------------------
+*.pt
+*.pth
+*.onnx
+
+# -----------------------------
+# 📁 IDE / OS FILES
+# -----------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# -----------------------------
+# 📂 LOGS
+# -----------------------------
+logs/
+*.log
+
+# -----------------------------
+# 📁 TEMP FILES
+# -----------------------------
+tmp/
+temp/
+*.tmp
+
+# -----------------------------
+# 📁 JUPYTER (if any)
+# -----------------------------
+.ipynb_checkpoints/
+
+# -----------------------------
+# 🔒 SECRET CONFIG FILES
+# -----------------------------
+secrets.json
+config/local_settings.py
+key.txt

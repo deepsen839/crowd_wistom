@@ -1,0 +1,14 @@
+name: debt-collection-agent
+
+rules:
+  working_hours:
+    start: 9
+    end: 18
+  skip_weekends: true
+  skip_holidays: true
+
+filters:
+  overdue_only: true
+
+learning:
+  enabled: true

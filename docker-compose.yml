@@ -1,0 +1,47 @@
+version: "3.9"
+
+services:
+  hermes:
+    build: .
+    container_name: hermes-agent
+    command: bash hermes/entrypoint.sh
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    depends_on:
+      - redis
+
+  api:
+    build: .
+    container_name: fastapi
+    command: uvicorn app.api:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8001:8000"
+    env_file:
+      - .env
+    depends_on:
+      - redis
+
+  worker:
+    build: .
+    container_name: celery-worker
+    command: celery -A app.celery_app worker --loglevel=info
+    env_file:
+      - .env
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7
+    container_name: redis
+    ports:
+      - "6379:6379"
+
+  frontend:
+    build: ./frontend/dashboard
+    container_name: dashboard
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
